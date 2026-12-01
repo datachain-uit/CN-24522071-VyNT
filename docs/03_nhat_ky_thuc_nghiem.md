@@ -45,3 +45,5 @@ Entry format (add `seed` / `split` only when relevant):
 
 - 2026-11-24 | K1 rerun | 317f9c0 | `.\.venv\Scripts\python.exe -m pytest -q tests` | 61.14 s | 35 passed
   - Log: [pytest.log](results/2026-11-24/pytest.log). Meets the K1 test criterion; next step is K2 (EDA).
+- 2026-12-01 | K2 | 9450a5b | EDA launch attempt | FAILED before execution because the sandboxed environment could not start the project interpreter.
+- 2026-12-01 | K2 | 9450a5b | Project Python: scripts/01_eda_tpch.py --out docs/results/2026-12-01/k2 | OK: 154 templates. [Analysis and evidence](results/2026-12-01/k2/README.md).

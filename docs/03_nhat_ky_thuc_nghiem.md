@@ -45,5 +45,11 @@ Entry format (add `seed` / `split` only when relevant):
 
 - 2026-11-24 | K1 rerun | 317f9c0 | `.\.venv\Scripts\python.exe -m pytest -q tests` | 61.14 s | 35 passed
   - Log: [pytest.log](results/2026-11-24/pytest.log). Meets the K1 test criterion; next step is K2 (EDA).
-- 2026-12-01 | K2 | 9450a5b | EDA launch attempt | FAILED before execution because the sandboxed environment could not start the project interpreter.
-- 2026-12-01 | K2 | 9450a5b | Project Python: scripts/01_eda_tpch.py --out docs/results/2026-12-01/k2 | OK: 154 templates. [Analysis and evidence](results/2026-12-01/k2/README.md).
+
+- 2026-12-01 | K2 | 9450a5b | `.\.venv\Scripts\python.exe scripts/01_eda_tpch.py --out docs/results/2026-12-01/k2` | n/a (interpreter did not start) | FAILED: the sandbox could not launch the project interpreter.
+
+- 2026-12-01 | K2 | 9450a5b | `.\.venv\Scripts\python.exe scripts/01_eda_tpch.py --out docs/results/2026-12-01/k2` | not measured | OK: 154 templates. [Analysis and evidence](results/2026-12-01/k2/README.md).
+
+- 2026-12-01 | K2 rerun | 19b017d | `.\.venv\Scripts\python.exe scripts/01_eda_tpch.py --out docs/results/2026-12-01/k2` | 6.79 s | FAILED: write access to the size summary CSV was denied. [Failure log](results/2026-12-01/k2/eda_locked.log).
+
+- 2026-12-01 | K2 rerun | 19b017d | `.\.venv\Scripts\python.exe scripts/01_eda_tpch.py --out results/k2-verification` | 8.27 s | OK: 154 templates. All three tables matched the committed CSV content after line-ending normalization. The figure matched byte for byte. [Run log](results/2026-12-01/k2/eda.log).

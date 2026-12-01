@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "D:\Paper\CN-24522071-VyNT\scripts\01_eda_tpch.py", line 85, in <module>
+    main()
+  File "D:\Paper\CN-24522071-VyNT\scripts\01_eda_tpch.py", line 45, in main
+    by_size.to_csv(out / "tpch_by_size.csv")
+  File "D:\Paper\CN-24522071-VyNT\.venv\Lib\site-packages\pandas\core\generic.py", line 3902, in to_csv
+    return DataFrameRenderer(formatter).to_csv(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Paper\CN-24522071-VyNT\.venv\Lib\site-packages\pandas\io\formats\format.py", line 1152, in to_csv
+    csv_formatter.save()
+  File "D:\Paper\CN-24522071-VyNT\.venv\Lib\site-packages\pandas\io\formats\csvs.py", line 247, in save
+    with get_handle(
+         ^^^^^^^^^^^
+  File "D:\Paper\CN-24522071-VyNT\.venv\Lib\site-packages\pandas\io\common.py", line 863, in get_handle
+    handle = open(
+             ^^^^^
+PermissionError: [Errno 13] Permission denied: 'docs\\results\\2026-12-01\\k2\\tpch_by_size.csv'

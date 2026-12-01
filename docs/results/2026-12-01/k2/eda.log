@@ -1,0 +1,25 @@
+[eda] 154 templates | stages: 2-18 (mean 9.2) | mean total work 889 executor-seconds
+[eda] The largest 40% of templates account for 80% of total work (long tail)
+      num_stages  num_tasks  total_work_s  cp_work_s  depth
+size                                                       
+2g           9.2      912.0         172.7      129.4    5.9
+5g           9.2      930.9         239.8      178.6    5.9
+10g          9.2      963.1         348.7      264.5    5.9
+20g          9.2     1031.1         544.5      409.1    5.9
+50g          9.2     1234.4        1095.1      806.0    5.9
+80g          9.2     1439.0        1679.9     1235.2    5.9
+100g         9.2     1575.5        2141.2     1567.9    5.9
+ num_executors  target_load  mean_interarrival_s  job_arrival_rate_per_ms
+            10         0.50           177.767544                 0.000006
+            10         0.70           126.976817                 0.000008
+            10         0.85           104.569144                 0.000010
+            10         0.95            93.561866                 0.000011
+            25         0.50            71.107018                 0.000014
+            25         0.70            50.790727                 0.000020
+            25         0.85            41.827658                 0.000024
+            25         0.95            37.424746                 0.000027
+            50         0.50            35.553509                 0.000028
+            50         0.70            25.395363                 0.000039
+            50         0.85            20.913829                 0.000048
+            50         0.95            18.712373                 0.000053
+[eda] wrote results to results\k2-verification

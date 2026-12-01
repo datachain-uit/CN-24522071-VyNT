@@ -1,0 +1,14 @@
+Random                           avg JCT =     292.5 +/-   166.0 s  (n=20)
+FIFO                             avg JCT =     225.5 +/-   132.7 s  (n=20)
+Fair                             avg JCT =     197.9 +/-    93.8 s  (n=20)
+SJF-CP                           avg JCT =     163.1 +/-    59.3 s  (n=20)
+SRPT-CP                          avg JCT =     143.4 +/-    48.1 s  (n=20)
+WeightedFair(a=-1)               avg JCT =     174.1 +/-    73.9 s  (n=20)
+            method  n_episodes   mean    std  ci95_low  ci95_high  median
+           SRPT-CP          20 143.45  48.13    124.05     164.84  146.90
+            SJF-CP          20 163.07  59.27    139.52     189.70  160.15
+WeightedFair(a=-1)          20 174.14  73.93    145.64     208.72  174.05
+              Fair          20 197.87  93.85    161.84     241.85  204.87
+              FIFO          20 225.46 132.73    176.81     289.17  203.59
+            Random          20 292.48 166.04    230.40     371.77  284.30
+[baselines] wrote results to D:\Paper\CN-24522071-VyNT\results\baselines\tpch_small_val

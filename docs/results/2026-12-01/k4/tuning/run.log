@@ -1,0 +1,18 @@
+alpha=-2.00  avg JCT =     175.4 +/-    81.5 s
+alpha=-1.75  avg JCT =     174.2 +/-    79.1 s
+alpha=-1.50  avg JCT =     174.3 +/-    79.8 s
+alpha=-1.25  avg JCT =     173.2 +/-    76.1 s
+alpha=-1.00  avg JCT =     174.1 +/-    73.9 s
+alpha=-0.75  avg JCT =     176.3 +/-    81.9 s
+alpha=-0.50  avg JCT =     178.1 +/-    84.3 s
+alpha=-0.25  avg JCT =     179.4 +/-    84.2 s
+alpha=+0.00  avg JCT =     182.1 +/-    88.6 s
+alpha=+0.25  avg JCT =     185.9 +/-    94.7 s
+alpha=+0.50  avg JCT =     193.8 +/-   101.6 s
+alpha=+0.75  avg JCT =     201.2 +/-   103.7 s
+alpha=+1.00  avg JCT =     207.2 +/-   109.2 s
+alpha=+1.25  avg JCT =     212.5 +/-   112.4 s
+alpha=+1.50  avg JCT =     217.0 +/-   121.1 s
+alpha=+1.75  avg JCT =     216.7 +/-   120.5 s
+alpha=+2.00  avg JCT =     218.1 +/-   119.1 s
+[tune] best alpha on validation = -1.25 -> D:\Paper\CN-24522071-VyNT\results\tuning\tpch_small\best.json

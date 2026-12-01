@@ -1,0 +1,64 @@
+{
+  "time": "2026-12-01T20:23:25",
+  "git_commit": "e5bd294d9abe7660721d20660b8bce26bd037159",
+  "argv": [
+    "scripts/02_run_baselines.py",
+    "--env",
+    "configs/env/tpch_small.yaml",
+    "--split",
+    "val"
+  ],
+  "versions": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "numpy": "1.26.0",
+    "scipy": "1.11.2",
+    "pandas": "2.1.1",
+    "gymnasium": "0.29.1",
+    "networkx": "3.1",
+    "torch": "2.0.1+cpu",
+    "torch_geometric": "2.3.1",
+    "torch_scatter": "2.1.1+pt20cpu",
+    "torch_sparse": "0.6.17+pt20cpu"
+  },
+  "env": {
+    "name": "tpch_small",
+    "num_executors": 10,
+    "job_arrival_cap": 50,
+    "job_arrival_rate": 9.56e-06,
+    "moving_delay": 2000.0,
+    "warmup_delay": 1000.0,
+    "data_sampler_cls": "TPCHDataSampler"
+  },
+  "split": "val",
+  "seeds": [
+    1000000,
+    1000001,
+    1000002,
+    1000003,
+    1000004,
+    1000005,
+    1000006,
+    1000007,
+    1000008,
+    1000009,
+    1000010,
+    1000011,
+    1000012,
+    1000013,
+    1000014,
+    1000015,
+    1000016,
+    1000017,
+    1000018,
+    1000019
+  ],
+  "methods": [
+    "random",
+    "fifo",
+    "fair",
+    "sjf_cp",
+    "srpt_cp",
+    "weighted_fair:alpha=-1"
+  ]
+}

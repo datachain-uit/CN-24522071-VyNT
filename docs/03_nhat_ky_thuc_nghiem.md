@@ -53,3 +53,9 @@ Entry format (add `seed` / `split` only when relevant):
 - 2026-12-01 | K2 rerun | 19b017d | `.\.venv\Scripts\python.exe scripts/01_eda_tpch.py --out docs/results/2026-12-01/k2` | 6.79 s | FAILED: write access to the size summary CSV was denied. [Failure log](results/2026-12-01/k2/eda_locked.log).
 
 - 2026-12-01 | K2 rerun | 19b017d | `.\.venv\Scripts\python.exe scripts/01_eda_tpch.py --out results/k2-verification` | 8.27 s | OK: 154 templates. All three tables matched the committed CSV content after line-ending normalization. The figure matched byte for byte. [Run log](results/2026-12-01/k2/eda.log).
+
+- 2026-12-01 | K4 baselines | e5bd294 | `.\.venv\Scripts\python.exe -u scripts/02_run_baselines.py --env configs/env/tpch_small.yaml --split val` | 899.31 s | OK: Six methods completed 120 episodes and 6,000 job observations. Size-specific percentiles pool completed jobs across validation seeds.
+  - Validation seeds 1000000-1000019. [Run log](results/2026-12-01/k4/baselines/run.log) and [environment metadata](results/2026-12-01/k4/baselines/meta.json).
+
+- 2026-12-01 | K4 tuning | e5bd294 | `.\.venv\Scripts\python.exe -u scripts/03_tune_weighted_fair.py --env configs/env/tpch_small.yaml` | 2373.90 s | OK: Evaluated 17 alpha values on the validation split. Selected alpha = -1.25 by minimum mean episode JCT (173.25 s).
+  - Validation seeds 1000000-1000019. [Run log](results/2026-12-01/k4/tuning/run.log) and [environment metadata](results/2026-12-01/k4/tuning/meta.json).

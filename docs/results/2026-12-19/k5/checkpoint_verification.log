@@ -1,0 +1,13 @@
+2026-12-19T06:09:08+07:00
+.venv/Scripts/python.exe artifacts/k5/evidence/verify.py results/train/decima_smoke_k5/seed0
+Process output:
+results/train/decima_smoke_k5/seed0 resolved configuration and metadata OK
+Progress 2/2. No exception or nonfinite marker in trainer/worker stdout.
+results/train/decima_smoke_k5/seed0/checkpoints/1/model.pt 95823 bytes sha256 011b80f53d28cd871a47a01759327da277695a7ed9c9502d48bcca3a64d5ff04
+make_decima OK, 42 finite tensors, state.json iteration 0
+results/train/decima_smoke_k5/seed0/checkpoints/2/model.pt 95823 bytes sha256 3978b44feecf50955a46d3fe4f4b3ce0e502622c9811d2386e45cea8c5caff5e
+make_decima OK, 42 finite tensors, state.json iteration 1
+42 tensors differ between checkpoints
+No TensorBoard events as configured.
+PASS
+Exit 0 | elapsed 3.590 s

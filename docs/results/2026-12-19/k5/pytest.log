@@ -1,0 +1,6 @@
+2026-12-19T06:06:47+07:00
+.venv/Scripts/python.exe -m pytest -q tests
+Process output:
+...................................                                      [100%]
+35 passed in 20.74s
+Exit 0 | elapsed 21.470 s

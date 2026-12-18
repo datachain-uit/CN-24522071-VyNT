@@ -53,3 +53,43 @@ Entry format (add `seed` / `split` only when relevant):
 - 2026-12-01 | K2 rerun | 19b017d | `.\.venv\Scripts\python.exe scripts/01_eda_tpch.py --out docs/results/2026-12-01/k2` | 6.79 s | FAILED: write access to the size summary CSV was denied. [Failure log](results/2026-12-01/k2/eda_locked.log).
 
 - 2026-12-01 | K2 rerun | 19b017d | `.\.venv\Scripts\python.exe scripts/01_eda_tpch.py --out results/k2-verification` | 8.27 s | OK: 154 templates. All three tables matched the committed CSV content after line-ending normalization. The figure matched byte for byte. [Run log](results/2026-12-01/k2/eda.log).
+
+### K5 | 19 December 2026
+
+[Setup, commands and results](results/2026-12-19/k5/training_summary.md) · [Environment](results/2026-12-19/k5/environment.txt). Times are UTC+07. The dirty suffix identifies the local Windows compatibility change. All smoke runs used training seed index 0.
+
+- 2026-12-19 | K5 setup | e5bd294 | `.venv/Scripts/python.exe artifacts/k5/imports.py` | 7.168 s | All pins imported, native CPU extensions available.
+  - [06:06:30 log](results/2026-12-19/k5/imports.log)
+
+- 2026-12-19 | K5 data | e5bd294 | `.venv/Scripts/python.exe scripts/00_setup_data.py` | 4.885 s | Downloaded TPC-H via Git into data/tpch. No missing files.
+  - [06:06:37 log](results/2026-12-19/k5/setup_data.log)
+
+- 2026-12-19 | K5 data verification | e5bd294 | `.venv/Scripts/python.exe artifacts/k5/evidence/check_data.py` | 1.076 s | Validated 154 templates across 308 files.
+  - [06:06:46 log](results/2026-12-19/k5/check_data.log)
+
+- 2026-12-19 | K5 tests | e5bd294 | `.venv/Scripts/python.exe -m pytest -q tests` | 21.470 s | 35 passed in 20.74 s.
+  - [06:06:47 log](results/2026-12-19/k5/pytest.log)
+
+- 2026-12-19 | K5 smoke | e5bd294 | `.venv/Scripts/python.exe scripts/04_train_decima.py --config configs/train/decima_smoke.yaml --seed 0` | 15.282 s | FAILED before iteration 1. Both workers raised AssertionError. Preserved results/train/decima_smoke/seed0.
+  - [06:07:13 log](results/2026-12-19/k5/smoke_failed.log)
+
+- 2026-12-19 | K5 diagnosis | e5bd294 | `.venv/Scripts/python.exe artifacts/k5/evidence/probe.py` | 3.758 s | FAILED as reproduced on train seed 0. torch-sparse requires 64-bit indices.
+  - [06:07:48 log](results/2026-12-19/k5/worker_trace.log)
+
+- 2026-12-19 | K5 diagnosis | e5bd294-dirty | `.venv/Scripts/python.exe artifacts/k5/evidence/probe.py` | 3.511 s | First action succeeded after the local [PyG index fix](results/2026-12-19/k5/windows_indices.patch).
+  - [06:08:18 log](results/2026-12-19/k5/worker_fixed.log)
+
+- 2026-12-19 | K5 retest | e5bd294-dirty | `.venv/Scripts/python.exe -m pytest -q tests` | 18.292 s | 35 passed in 17.63 s after the fix.
+  - [06:08:21 log](results/2026-12-19/k5/pytest_fixed.log)
+
+- 2026-12-19 | K5 official smoke | e5bd294-dirty | `.venv/Scripts/python.exe scripts/04_train_decima.py --config configs/train/decima_smoke.yaml --seed 0 --out results/train/decima_smoke_k5/seed0` | 20.713 s | PASS on CPU, 2/2 training iterations and two checkpoints. TensorBoard off.
+  - [06:08:44 log](results/2026-12-19/k5/smoke_training.log)
+
+- 2026-12-19 | K5 checkpoint check | e5bd294-dirty | `.venv/Scripts/python.exe artifacts/k5/evidence/verify.py results/train/decima_smoke_k5/seed0` | 3.590 s | Both models loaded, all 42 tensors finite and different between iterations.
+  - [06:09:08 log](results/2026-12-19/k5/checkpoint_verification.log)
+
+- 2026-12-19 | K5 TensorBoard smoke | e5bd294-dirty | `.venv/Scripts/python.exe scripts/04_train_decima.py --config artifacts/k5/decima_smoke_tb.yaml --seed 0 --out results/train/decima_smoke_tb/seed0` | 20.862 s | PASS on CPU, 2/2 iterations. Only the logging flag and output destination changed.
+  - [06:09:19 log](results/2026-12-19/k5/tensorboard_training.log)
+
+- 2026-12-19 | K5 event and model check | e5bd294-dirty | `.venv/Scripts/python.exe artifacts/k5/evidence/verify.py results/train/decima_smoke_tb/seed0 --tb` | 3.630 s | PASS. Two loadable models and 8 scalar tags with 2 finite observations each. K5 complete. K6 has not started.
+  - [06:09:44 log](results/2026-12-19/k5/tensorboard_verification.log)

@@ -1,0 +1,6 @@
+2026-12-19T06:06:46+07:00
+.venv/Scripts/python.exe artifacts/k5/evidence/check_data.py
+Process output:
+154 readable templates (308 files), square adjacency matrices and matching stage counts.
+Aggregate SHA-256: a6f647db664db69117d4d4f5fa7a93b94a9ee143c615fca4a2d7d58f59e3d5f6
+Exit 0 | elapsed 1.076 s

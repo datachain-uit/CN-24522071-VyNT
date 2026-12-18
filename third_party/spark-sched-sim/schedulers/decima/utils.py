@@ -88,16 +88,16 @@ def counts_to_ptr(x: Tensor) -> Tensor:
 def obs_to_pyg(obs: dict[str, Any]) -> pyg.data.Batch:
     """converts an env observation into a PyG `Batch` object"""
     obs_dag_batch = obs["dag_batch"]
-    ptr = np.array(obs["dag_ptr"])
+    ptr = np.asarray(obs["dag_ptr"], dtype=np.int64)
     num_nodes_per_dag = ptr_to_counts(ptr)
     num_active_jobs = len(num_nodes_per_dag)
 
     dag_batch = pyg.data.Batch(
         x=torch.from_numpy(obs_dag_batch.nodes),
-        edge_index=torch.from_numpy(obs_dag_batch.edge_links.T),
+        edge_index=torch.from_numpy(obs_dag_batch.edge_links.T).long(),
         ptr=torch.from_numpy(ptr),
         batch=torch.from_numpy(
-            np.repeat(np.arange(num_active_jobs), num_nodes_per_dag)
+            np.repeat(np.arange(num_active_jobs, dtype=np.int64), num_nodes_per_dag)
         ),
         _num_graphs=num_active_jobs,
     )
@@ -218,7 +218,7 @@ def collate_edges(
     edge_counts = torch.tensor(edge_counts_tup)
     edge_links = np.concatenate(edge_links_tup)
 
-    edge_index = torch.from_numpy(edge_links.T)
+    edge_index = torch.from_numpy(edge_links.T).long()
 
     # relabel the edges
     node_ptr = counts_to_ptr(num_nodes_per_obs)

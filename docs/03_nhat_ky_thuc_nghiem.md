@@ -93,3 +93,19 @@ Entry format (add `seed` / `split` only when relevant):
 
 - 2026-12-19 | K5 event and model check | e5bd294-dirty | `.venv/Scripts/python.exe artifacts/k5/evidence/verify.py results/train/decima_smoke_tb/seed0 --tb` | 3.630 s | PASS. Two loadable models and 8 scalar tags with 2 finite observations each. K5 complete. K6 has not started.
   - [06:09:44 log](results/2026-12-19/k5/tensorboard_verification.log)
+
+### K6 | 19–20 December 2026
+
+All times use UTC+07. [Experiment and analysis](results/2026-12-20/k6/training_summary.md) · [Manifest](results/2026-12-20/k6/experiment_manifest.json) · [Model hashes and saved iterations](results/2026-12-20/k6/checkpoint_inventory.csv).
+
+- 2026-12-19 | K6 train seed 0 | f41f50e | `.venv/Scripts/python.exe scripts/04_train_decima.py --config configs/train/decima_small.yaml --seed 0` | 510.094 s last observed | INTERRUPTED after 51/500 iterations. Two loadable checkpoints. No recorded exit status or fatal traceback.
+  - [06:38:02 run record](results/2026-12-19/k6/interrupted/interruption.json). Both processes were absent at the next check. Preserved this attempt and restarted from the original initialization in a new directory. The checkpoint format lacks optimizer and RNG state.
+
+- 2026-12-20 | K6 train seed 0 | f41f50e | `.venv/Scripts/python.exe scripts/04_train_decima.py --config configs/train/decima_small.yaml --seed 0 --out results/train/decima_small_20261220/seed0` | 6097.125 s | PASS. Trainer seed 0, 500/500 iterations, 20/20 checkpoints loaded and 8 TensorBoard tags with 500 finite values each.
+  - [03:05:51 log](results/2026-12-20/k6/seed0/training.log) · [Verification](results/2026-12-20/k6/seed0/verification.log). Exit 0. Native CPU extensions. Gymnasium observation dtype warning retained.
+
+- 2026-12-20 | K6 train seed 1 | f41f50e | `.venv/Scripts/python.exe scripts/04_train_decima.py --config configs/train/decima_small.yaml --seed 1 --out results/train/decima_small_20261220/seed1` | 6068.297 s | PASS. Trainer seed 100000, 500/500 iterations, 20/20 checkpoints loaded and 8 TensorBoard tags with 500 finite values each.
+  - [04:47:36 log](results/2026-12-20/k6/seed1/training.log) · [Verification](results/2026-12-20/k6/seed1/verification.log). Exit 0. Native CPU extensions. Gymnasium observation dtype warning retained.
+
+- 2026-12-20 | K6 train seed 2 | f41f50e | `.venv/Scripts/python.exe scripts/04_train_decima.py --config configs/train/decima_small.yaml --seed 2 --out results/train/decima_small_20261220/seed2` | 6027.922 s | PASS. Trainer seed 200000, 500/500 iterations, 20/20 checkpoints loaded and 8 TensorBoard tags with 500 finite values each.
+  - [06:28:51 log](results/2026-12-20/k6/seed2/training.log) · [Verification](results/2026-12-20/k6/seed2/verification.log). Exit 0. Native CPU extensions. Gymnasium observation dtype warning retained.

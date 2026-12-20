@@ -1,0 +1,3 @@
+Seed 2 iterations 500 TensorBoard: {'approx kl div': 500, 'avg job duration': 500, 'avg num concurrent jobs': 500, 'completed jobs count': 500, 'entropy': 500, 'episode length': 500, 'job arrival count': 500, 'policy loss': 500}
+Loaded 20 checkpoints. Total bytes 1916460
+PASS: training source, configuration, workers, logs, steps, finite values and model loading.

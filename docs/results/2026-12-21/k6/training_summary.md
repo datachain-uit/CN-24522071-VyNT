@@ -4,6 +4,31 @@
 
 [Previous three-seed report](../../2026-12-20/k6/training_summary.md) · [Experiment journal](../../../03_nhat_ky_thuc_nghiem.md) · [Manifest](experiment_manifest.json) · [Training metrics](training_metrics.csv)
 
+## K6b acceptance check · 21 December 2026
+
+**PASS against the five-run criteria in the 21 December review, sections 6.2 and 6.4.** Both requested runs were already complete at evidence commit `1498332`. The audit reused the original files. It neither relaunched a trainer nor changed any initialization, hyperparameter, split or workload. All five seeds remain in scope for K8. The training duration scalar below measures buffered completions and cannot be used to infer evaluation average JCT or compare against a baseline.
+
+| Seed | Trainer seed | Iterations | Checkpoints | Reloaded | Train exit | Runtime (s) | Recheck |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| 0 | 0 | 500 | 20 | 20 | 0 | 6,097.125 | PASS |
+| 1 | 100000 | 500 | 20 | 20 | 0 | 6,068.297 | PASS |
+| 2 | 200000 | 500 | 20 | 20 | 0 | 6,027.922 | PASS |
+| 3 | 300000 | 500 | 20 | 20 | 0 | 6,489.094 | PASS |
+| 4 | 400000 | 500 | 20 | 20 | 0 | 6,667.984 | PASS |
+| **Total** | | **2,500** | **100** | **100** | | **31,350.422** | **PASS** |
+
+The [recheck log](k6b_recheck.log) records the run metadata and TensorBoard hashes, verifier output and observed sample gaps. The [audit script](k6b_recheck.py) compared the original 132 inventory entries with the expanded set of 218 and verified file sizes and SHA-256 digests against the local runs. It used the [20 December verifier](../../2026-12-20/k6/verify.py) for seeds 0–2 and the [21 December verifier](verify.py) for seeds 3–4. Only the expected source commit and local evidence directory differ between verifiers. Each ran in a temporary directory with byte-checked copies because the verifier writes CSVs. All 100 checkpoint records and 2,500 iteration records matched the archive. Each seed had every interval endpoint from 25 through 500, in steps of 25. All 40 worker logs followed their expected seed schedules.
+
+The Git comparison against `f41f50e` was empty for the four training paths below. All 60 entries in the [package list](pip_freeze.txt) matched the active environment and `pip check` passed. The 154 local templates matched the [environment digest](environment.txt). On Windows 11 Pro, the audit found 18.01 GiB of available RAM and 427.5 GiB of free disk space, with no active trainer. The Balanced plan had AC sleep and hibernation idle timeouts of zero. The Windows System log covered the full extension and showed no sleep or resume events from 02:13:13 to 05:52:45 UTC+07. The longest sampling gaps were 30.343 s and 30.297 s. The original launcher did not record the power settings at launch, so the later check cannot establish their historical values.
+
+To repeat the audit, retain the raw run folders and the local `artifacts/k6_20261220/seed0` through `seed2` and `artifacts/k6_20261221/seed3` through `seed4` records, including the launcher and verifier in each parent directory. From the repository root, use a fresh plot destination. The audit regenerated all four CSVs and five PNGs from the event files and matched the archived SHA-256 digests byte for byte.
+
+```powershell
+git diff f41f50e -- src scripts third_party configs
+.venv/Scripts/python.exe -B -u docs/results/2026-12-21/k6/k6b_recheck.py
+.venv/Scripts/python.exe -B docs/results/2026-12-21/k6/curves.py --output artifacts/k6b_replay
+```
+
 ## Training results
 
 ![Trailing 25-iteration means of concurrent jobs and buffered duration for seeds 0 through 4](figures/learning_curve_all_seeds.png)

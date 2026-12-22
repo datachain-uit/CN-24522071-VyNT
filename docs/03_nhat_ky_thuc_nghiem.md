@@ -119,3 +119,9 @@ All times use UTC+07. [Five-seed analysis](results/2026-12-21/k6/training_summar
 
 - 2026-12-21 | K6 train seed 4 | 106de92 | `.venv/Scripts/python.exe scripts/04_train_decima.py --config configs/train/decima_small.yaml --seed 4 --out results/train/decima_small_20261220/seed4` | 6667.984 s | PASS. Trainer seed 400000, 500/500 iterations, 20/20 checkpoints loaded and 8 TensorBoard tags with 500 finite values each.
   - [04:01:30 log](results/2026-12-21/k6/seed4/training.log) · [Verification](results/2026-12-21/k6/seed4/verification.log). Exit 0. Native CPU extensions. Gymnasium observation dtype warning retained.
+
+### K6b | 21 December 2026 · verification of the five existing runs
+
+- 23:06:18 UTC+07 | 1498332 | The desktop app updated during the first recheck, after both file inventories matched and before the first model-load result. The partial log is retained locally at `artifacts/k6b_20261221/check_230618.log`. This affected verification only. Training had finished at 05:52:38.
+- 23:07:02–23:07:49 UTC+07 | 1498332 | `.venv/Scripts/python.exe -B -u docs/results/2026-12-21/k6/k6b_recheck.py` | Exit 0. [PASS for all five seeds](results/2026-12-21/k6/k6b_recheck.log). The original verifiers loaded all 100 checkpoints, checked 40 worker logs and confirmed 20,000 finite training scalar values in 2,500 iterations. Seed 3 had passed verification before seed 4 launched at 04:01:30. No training outputs were overwritten.
+- By 23:08:02 UTC+07 | 1498332 | `.venv/Scripts/python.exe -B docs/results/2026-12-21/k6/curves.py --output artifacts/k6b_20261221/replot` | All five figures and four CSVs matched the archived files by SHA-256. [K6b results and reproduction steps](results/2026-12-21/k6/training_summary.md). The interrupted 19 December run remains separate and untouched.

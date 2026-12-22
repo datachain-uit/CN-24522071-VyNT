@@ -1,0 +1,14 @@
+K8 | One-time test started | 50 paired workloads x 11 policies. No rerun.
+K8 | initializing | 0/550 | 0 s
+K8 | Random | 0/550 | 2 s
+K8 | FIFO | 50/550 | 97 s
+K8 | Fair | 100/550 | 183 s
+K8 | SJF-CP | 150/550 | 278 s
+K8 | SRPT-CP | 200/550 | 384 s
+K8 | WeightedFair(a=-1.25) | 250/550 | 489 s
+K8 | Decima/s0 | 300/550 | 592 s
+K8 | Decima/s1 | 350/550 | 822 s
+K8 | Decima/s2 | 400/550 | 1054 s
+K8 | Decima/s3 | 450/550 | 1287 s
+K8 | Decima/s4 | 500/550 | 1529 s
+K8 | Completed once, 550 episodes, 27500 jobs, 1758.3 s. Analysis pending.

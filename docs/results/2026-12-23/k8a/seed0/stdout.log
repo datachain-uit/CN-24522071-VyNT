@@ -1,0 +1,21 @@
+checkpoint    25: val avg JCT =     211.4 +/-    88.3 s
+checkpoint    50: val avg JCT =     166.7 +/-    63.2 s
+checkpoint    75: val avg JCT =     162.7 +/-    65.9 s
+checkpoint   100: val avg JCT =     156.0 +/-    66.6 s
+checkpoint   125: val avg JCT =     151.6 +/-    60.1 s
+checkpoint   150: val avg JCT =     152.6 +/-    61.5 s
+checkpoint   175: val avg JCT =     147.7 +/-    53.7 s
+checkpoint   200: val avg JCT =     146.9 +/-    49.7 s
+checkpoint   225: val avg JCT =     150.0 +/-    64.3 s
+checkpoint   250: val avg JCT =     146.6 +/-    57.0 s
+checkpoint   275: val avg JCT =     144.8 +/-    52.3 s
+checkpoint   300: val avg JCT =     146.9 +/-    56.9 s
+checkpoint   325: val avg JCT =     144.4 +/-    51.3 s
+checkpoint   350: val avg JCT =     146.2 +/-    57.8 s
+checkpoint   375: val avg JCT =     146.0 +/-    53.2 s
+checkpoint   400: val avg JCT =     143.9 +/-    50.3 s
+checkpoint   425: val avg JCT =     143.8 +/-    56.0 s
+checkpoint   450: val avg JCT =     143.9 +/-    52.0 s
+checkpoint   475: val avg JCT =     143.8 +/-    52.8 s
+checkpoint   500: val avg JCT =     145.2 +/-    56.1 s
+[select] best checkpoint (validation): iteration 475 -> results\train\decima_small_20261220\seed0\best.json

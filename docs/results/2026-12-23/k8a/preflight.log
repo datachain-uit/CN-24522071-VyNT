@@ -1,0 +1,51 @@
+Started 2026-12-23T03:16:07+07:00
+docs\results\2026-12-20\k6 SHA-256 and size matches 132
+docs\results\2026-12-21\k6 SHA-256 and size matches 218
+
+Seed 0 | docs/results/2026-12-20/k6/verify.py 0 | train exit 0 | 6097.125 s
+meta.json SHA-256 4fde02df05a5f1889e8c0ed0f4a1b4c020c87da73bf751bf095b31efb381f437
+Event SHA-256 c82eacebf7645dddff6a7f2552ca891fcc14c5a3b3c114b009d33790792d72ee
+Max sample gap 30.266 s | int32 warnings 6 | KL stops 6
+Seed 0 iterations 500 TensorBoard: {'approx kl div': 500, 'avg job duration': 500, 'avg num concurrent jobs': 500, 'completed jobs count': 500, 'entropy': 500, 'episode length': 500, 'job arrival count': 500, 'policy loss': 500}
+Loaded 20 checkpoints. Total bytes 1916460
+PASS: training source, configuration, workers, logs, steps, finite values and model loading.
+Verifier exit 0 | 20 checkpoint rows and 500 metric rows match the archive.
+
+Seed 1 | docs/results/2026-12-20/k6/verify.py 1 | train exit 0 | 6068.297 s
+meta.json SHA-256 ce7adbd71780db39d5acee03881c86dc75ed56d9c35bc8242f83259edeb4f04e
+Event SHA-256 7ca18f8036aae8248ec9da4a607e40b9c5da3a0d5c3237feb292b20bb7f3e420
+Max sample gap 30.234 s | int32 warnings 5 | KL stops 15
+Seed 1 iterations 500 TensorBoard: {'approx kl div': 500, 'avg job duration': 500, 'avg num concurrent jobs': 500, 'completed jobs count': 500, 'entropy': 500, 'episode length': 500, 'job arrival count': 500, 'policy loss': 500}
+Loaded 20 checkpoints. Total bytes 1916460
+PASS: training source, configuration, workers, logs, steps, finite values and model loading.
+Verifier exit 0 | 20 checkpoint rows and 500 metric rows match the archive.
+
+Seed 2 | docs/results/2026-12-20/k6/verify.py 2 | train exit 0 | 6027.922 s
+meta.json SHA-256 5341a5df99bd24af2fda1907f6ca3b1bb29b9982e586362232c6224d34a7936a
+Event SHA-256 24dc32271159de96efab6ebd2594a21cdfc9bacac20bee886ad4546f5a96fdea
+Max sample gap 30.250 s | int32 warnings 6 | KL stops 9
+Seed 2 iterations 500 TensorBoard: {'approx kl div': 500, 'avg job duration': 500, 'avg num concurrent jobs': 500, 'completed jobs count': 500, 'entropy': 500, 'episode length': 500, 'job arrival count': 500, 'policy loss': 500}
+Loaded 20 checkpoints. Total bytes 1916460
+PASS: training source, configuration, workers, logs, steps, finite values and model loading.
+Verifier exit 0 | 20 checkpoint rows and 500 metric rows match the archive.
+
+Seed 3 | docs/results/2026-12-21/k6/verify.py 3 | train exit 0 | 6489.094 s
+meta.json SHA-256 ab80fff1152e9baccc95918efe7628c02680f9d2021758388b2d3fc4150aa71e
+Event SHA-256 2754cc1cdaa2aac55fb1be122c9fd3748fc9bbceaa4f38b04ef56329ab4bfb67
+Max sample gap 30.343 s | int32 warnings 4 | KL stops 13
+Seed 3 iterations 500 TensorBoard: {'approx kl div': 500, 'avg job duration': 500, 'avg num concurrent jobs': 500, 'completed jobs count': 500, 'entropy': 500, 'episode length': 500, 'job arrival count': 500, 'policy loss': 500}
+Loaded 20 checkpoints. Total bytes 1916460
+PASS: training source, configuration, workers, logs, steps, finite values and model loading.
+Verifier exit 0 | 20 checkpoint rows and 500 metric rows match the archive.
+
+Seed 4 | docs/results/2026-12-21/k6/verify.py 4 | train exit 0 | 6667.984 s
+meta.json SHA-256 c368cee42a2a39f0124c2f847845a50c0c8a9fa3571d747817fdffbd40c0a28d
+Event SHA-256 b0c495f9049e0820eab1de1b550a28b6df1cbf9d84510b9a353007179bcfb086
+Max sample gap 30.297 s | int32 warnings 3 | KL stops 4
+Seed 4 iterations 500 TensorBoard: {'approx kl div': 500, 'avg job duration': 500, 'avg num concurrent jobs': 500, 'completed jobs count': 500, 'entropy': 500, 'episode length': 500, 'job arrival count': 500, 'policy loss': 500}
+Loaded 20 checkpoints. Total bytes 1916460
+PASS: training source, configuration, workers, logs, steps, finite values and model loading.
+Verifier exit 0 | 20 checkpoint rows and 500 metric rows match the archive.
+
+PASS | 5 runs | 2500 iterations | 100 loadable models | 20000 finite training scalars
+Completed 2026-12-23T03:17:09+07:00

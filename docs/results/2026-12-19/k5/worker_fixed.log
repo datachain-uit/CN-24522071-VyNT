@@ -1,0 +1,7 @@
+2026-12-19T06:08:18+07:00
+.venv/Scripts/python.exe artifacts/k5/evidence/probe.py
+Process output:
+resetting. seed=0, timelim=9385s
+edge_links dtype int32
+First action OK
+Exit 0 | elapsed 3.511 s

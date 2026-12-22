@@ -1,0 +1,44 @@
+env:
+  num_executors: 10
+  job_arrival_cap: 50
+  job_arrival_rate: 9.56e-06
+  moving_delay: 2000.0
+  warmup_delay: 1000.0
+  data_sampler_cls: TPCHDataSampler
+  mean_time_limit: 20000000.0
+trainer:
+  trainer_cls: PPO
+  device: cpu
+  num_iterations: 500
+  num_sequences: 2
+  num_rollouts: 4
+  seed: 300000
+  artifacts_dir: results\train\decima_small_20261220\seed3
+  checkpointing_freq: 25
+  use_tensorboard: true
+  num_epochs: 3
+  num_batches: 10
+  clip_range: 0.2
+  target_kl: 0.01
+  entropy_coeff: 0.04
+  beta_discount: 0.005
+  opt_cls: Adam
+  opt_kwargs:
+    lr: 0.0003
+  max_grad_norm: 0.5
+agent:
+  agent_cls: DecimaScheduler
+  embed_dim: 16
+  gnn_mlp_kwargs:
+    hid_dims:
+    - 32
+    - 16
+    act_cls: LeakyReLU
+    act_kwargs:
+      inplace: true
+      negative_slope: 0.2
+  policy_mlp_kwargs:
+    hid_dims:
+    - 64
+    - 64
+    act_cls: Tanh

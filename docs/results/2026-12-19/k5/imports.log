@@ -1,0 +1,21 @@
+2026-12-19T06:06:30+07:00
+.venv/Scripts/python.exe artifacts/k5/imports.py
+Process output:
+Windows-10-10.0.26300-SP0 AMD64 3.11.9
+numpy 1.26.0 import OK
+scipy 1.11.2 import OK
+pandas 2.1.1 import OK
+matplotlib 3.8.0 import OK
+networkx 3.1 import OK
+gymnasium 0.29.1 import OK
+PyYAML 6.0.1 import OK
+tqdm 4.66.1 import OK
+pytest 7.4.2 import OK
+torch 2.0.1+cpu import OK
+torch-geometric 2.3.1 import OK
+torch-scatter 2.1.1+pt20cpu import OK
+torch-sparse 0.6.17+pt20cpu import OK
+tensorboard 2.14.0 import OK
+Torch CUDA build: None available: False
+SummaryWriter and EventAccumulator import OK
+Exit 0 | elapsed 7.168 s

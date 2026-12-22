@@ -12,6 +12,25 @@
 - Lỗi cấu hình đã biết nhưng KHÔNG sửa trong upstream (xử lý ở `src/rlsched/envs.py` và `configs/train/`):
   `config/decima_tpch.yaml` dùng khóa `dataset` thay cho `data_sampler_cls` (KeyError) và `device: 'cuda'`.
 
+### K5 Windows compatibility patch (2026-12-19)
+
+In `schedulers/decima/utils.py`, NumPy 1.26 on Windows supplied int32
+edge indices to torch-sparse 0.6.17, which requires torch.long. The first
+seed-0 action failed in SparseStorage. Use 64-bit indices at the PyG
+boundary for both rollout and PPO batches, including the CSR pointer used
+by torch-scatter. Index values, graph structure and policy logic are unchanged.
+
+```diff
+-    ptr = np.array(obs["dag_ptr"])
++    ptr = np.asarray(obs["dag_ptr"], dtype=np.int64)
+-        edge_index=torch.from_numpy(obs_dag_batch.edge_links.T),
++        edge_index=torch.from_numpy(obs_dag_batch.edge_links.T).long(),
+-            np.repeat(np.arange(num_active_jobs), num_nodes_per_dag)
++            np.repeat(np.arange(num_active_jobs, dtype=np.int64), num_nodes_per_dag)
+-    edge_index = torch.from_numpy(edge_links.T)
++    edge_index = torch.from_numpy(edge_links.T).long()
+```
+
 ## Decima (Mao et al., SIGCOMM 2019) và dữ liệu TPC-H DAG
 - Bài báo: https://doi.org/10.1145/3341302.3342080 ; mã gốc: https://github.com/hongzimao/decima-sim
 - Dữ liệu job profile TPC-H (thư mục `spark_env/tpch` của decima-sim) KHÔNG được đóng gói trong repo này;

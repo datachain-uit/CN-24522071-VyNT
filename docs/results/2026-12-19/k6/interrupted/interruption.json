@@ -1,0 +1,59 @@
+{
+  "seed": 0,
+  "trainer_seed": 0,
+  "command": ".venv/Scripts/python.exe scripts/04_train_decima.py --config configs/train/decima_small.yaml --seed 0",
+  "directory": "results/train/decima_small/seed0",
+  "source": "f41f50e1c993f351fc8e11ab70e5a738a40db803",
+  "start": "2026-12-19T06:38:02+07:00",
+  "manager_pid": 23296,
+  "working_tree": "",
+  "status": "interrupted",
+  "pid": 7912,
+  "exit_code": null,
+  "last_observed": {
+    "time": "2026-12-19T06:46:32+07:00",
+    "elapsed_s": 510.094,
+    "iteration": 51,
+    "checkpoints": 2,
+    "cpu_s": 3496.781,
+    "rss_mib": 2721.6,
+    "system_cpu_pct": 77.6,
+    "free_ram_mib": 18640,
+    "free_disk_gib": 427.86,
+    "warning": false
+  },
+  "steps_by_tag": {
+    "approx kl div": 51,
+    "avg job duration": 51,
+    "avg num concurrent jobs": 51,
+    "completed jobs count": 51,
+    "entropy": 51,
+    "episode length": 51,
+    "job arrival count": 51,
+    "policy loss": 51
+  },
+  "checkpoints": [
+    {
+      "path": "results/train/decima_small/seed0/checkpoints/25/model.pt",
+      "size": 95823,
+      "sha256": "d6832b6109b36d77a2d18508761ec6e07c53960cfb8d837dd0f86b8fc49bb97a",
+      "state": {
+        "iteration": 12,
+        "avg_num_jobs": 1.148,
+        "completed_job_count": 50
+      }
+    },
+    {
+      "path": "results/train/decima_small/seed0/checkpoints/50/model.pt",
+      "size": 95823,
+      "sha256": "ce0f16cbbd1ea906ad2bfe005a2c3ebf46cfddf5489bb9a0ee393f1b51337339",
+      "state": {
+        "iteration": 42,
+        "avg_num_jobs": 0.966,
+        "completed_job_count": 28
+      }
+    }
+  ],
+  "diagnosis": "No traceback or exit record. No active Python processes at the next host check. Cause unknown. Both models loaded and all 51 scalar steps were finite. The two model snapshots lack optimizer and RNG state.",
+  "recovery": "Restarted seed 0 from its configured initialization with a new --out. Excluded this partial attempt from all curves and summaries."
+}

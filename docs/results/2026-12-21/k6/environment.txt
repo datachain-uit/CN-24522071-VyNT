@@ -1,0 +1,10 @@
+K6 extension | 21 December 2026 | Asia/Bangkok (UTC+07)
+Windows 11 Pro x64, build 26300. Intel Core i5-12400F, 6 cores and 12 logical processors.
+Installed memory visible to Windows 33,363,376 KiB. Preflight free RAM 17,175,288 KiB and free project disk 427.62 GiB.
+Reused Python 3.11.9 in .venv. pip check passed and pip freeze matched the 20 December K6 archive.
+TPC-H 154 templates in 308 files. Aggregate SHA-256 a6f647db664db69117d4d4f5fa7a93b94a9ee143c615fca4a2d7d58f59e3d5f6.
+All 132 original transfer inventory hashes matched before launch. No prior seed3 or seed4 outputs.
+Commit 106de9224ff7bcb39346ef0d10e5a6dd07b6121a differs from f41f50e only in documentation and research evidence.
+CPU training, native PyG extensions, UTF-8. No changes to the training configuration.
+Windows PowerShell Start-Process, hidden, from repository root. Launcher PID 16716, manager PID 15876.
+Output folder date identifies the original K6 series. The actual timestamps of seeds 3 and 4 are in the manifest.

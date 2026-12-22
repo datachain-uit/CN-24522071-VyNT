@@ -53,3 +53,75 @@ Entry format (add `seed` / `split` only when relevant):
 - 2026-12-01 | K2 rerun | 19b017d | `.\.venv\Scripts\python.exe scripts/01_eda_tpch.py --out docs/results/2026-12-01/k2` | 6.79 s | FAILED: write access to the size summary CSV was denied. [Failure log](results/2026-12-01/k2/eda_locked.log).
 
 - 2026-12-01 | K2 rerun | 19b017d | `.\.venv\Scripts\python.exe scripts/01_eda_tpch.py --out results/k2-verification` | 8.27 s | OK: 154 templates. All three tables matched the committed CSV content after line-ending normalization. The figure matched byte for byte. [Run log](results/2026-12-01/k2/eda.log).
+
+### K5 | 19 December 2026
+
+[Setup, commands and results](results/2026-12-19/k5/training_summary.md) · [Environment](results/2026-12-19/k5/environment.txt). Times are UTC+07. The dirty suffix identifies the local Windows compatibility change. All smoke runs used training seed index 0.
+
+- 2026-12-19 | K5 setup | e5bd294 | `.venv/Scripts/python.exe artifacts/k5/imports.py` | 7.168 s | All pins imported, native CPU extensions available.
+  - [06:06:30 log](results/2026-12-19/k5/imports.log)
+
+- 2026-12-19 | K5 data | e5bd294 | `.venv/Scripts/python.exe scripts/00_setup_data.py` | 4.885 s | Downloaded TPC-H via Git into data/tpch. No missing files.
+  - [06:06:37 log](results/2026-12-19/k5/setup_data.log)
+
+- 2026-12-19 | K5 data verification | e5bd294 | `.venv/Scripts/python.exe artifacts/k5/evidence/check_data.py` | 1.076 s | Validated 154 templates across 308 files.
+  - [06:06:46 log](results/2026-12-19/k5/check_data.log)
+
+- 2026-12-19 | K5 tests | e5bd294 | `.venv/Scripts/python.exe -m pytest -q tests` | 21.470 s | 35 passed in 20.74 s.
+  - [06:06:47 log](results/2026-12-19/k5/pytest.log)
+
+- 2026-12-19 | K5 smoke | e5bd294 | `.venv/Scripts/python.exe scripts/04_train_decima.py --config configs/train/decima_smoke.yaml --seed 0` | 15.282 s | FAILED before iteration 1. Both workers raised AssertionError. Preserved results/train/decima_smoke/seed0.
+  - [06:07:13 log](results/2026-12-19/k5/smoke_failed.log)
+
+- 2026-12-19 | K5 diagnosis | e5bd294 | `.venv/Scripts/python.exe artifacts/k5/evidence/probe.py` | 3.758 s | FAILED as reproduced on train seed 0. torch-sparse requires 64-bit indices.
+  - [06:07:48 log](results/2026-12-19/k5/worker_trace.log)
+
+- 2026-12-19 | K5 diagnosis | e5bd294-dirty | `.venv/Scripts/python.exe artifacts/k5/evidence/probe.py` | 3.511 s | First action succeeded after the local [PyG index fix](results/2026-12-19/k5/windows_indices.patch).
+  - [06:08:18 log](results/2026-12-19/k5/worker_fixed.log)
+
+- 2026-12-19 | K5 retest | e5bd294-dirty | `.venv/Scripts/python.exe -m pytest -q tests` | 18.292 s | 35 passed in 17.63 s after the fix.
+  - [06:08:21 log](results/2026-12-19/k5/pytest_fixed.log)
+
+- 2026-12-19 | K5 official smoke | e5bd294-dirty | `.venv/Scripts/python.exe scripts/04_train_decima.py --config configs/train/decima_smoke.yaml --seed 0 --out results/train/decima_smoke_k5/seed0` | 20.713 s | PASS on CPU, 2/2 training iterations and two checkpoints. TensorBoard off.
+  - [06:08:44 log](results/2026-12-19/k5/smoke_training.log)
+
+- 2026-12-19 | K5 checkpoint check | e5bd294-dirty | `.venv/Scripts/python.exe artifacts/k5/evidence/verify.py results/train/decima_smoke_k5/seed0` | 3.590 s | Both models loaded, all 42 tensors finite and different between iterations.
+  - [06:09:08 log](results/2026-12-19/k5/checkpoint_verification.log)
+
+- 2026-12-19 | K5 TensorBoard smoke | e5bd294-dirty | `.venv/Scripts/python.exe scripts/04_train_decima.py --config artifacts/k5/decima_smoke_tb.yaml --seed 0 --out results/train/decima_smoke_tb/seed0` | 20.862 s | PASS on CPU, 2/2 iterations. Only the logging flag and output destination changed.
+  - [06:09:19 log](results/2026-12-19/k5/tensorboard_training.log)
+
+- 2026-12-19 | K5 event and model check | e5bd294-dirty | `.venv/Scripts/python.exe artifacts/k5/evidence/verify.py results/train/decima_smoke_tb/seed0 --tb` | 3.630 s | PASS. Two loadable models and 8 scalar tags with 2 finite observations each. K5 complete. K6 has not started.
+  - [06:09:44 log](results/2026-12-19/k5/tensorboard_verification.log)
+
+### K6 | 19–20 December 2026
+
+All times use UTC+07. [Experiment and analysis](results/2026-12-20/k6/training_summary.md) · [Manifest](results/2026-12-20/k6/experiment_manifest.json) · [Model hashes and saved iterations](results/2026-12-20/k6/checkpoint_inventory.csv).
+
+- 2026-12-19 | K6 train seed 0 | f41f50e | `.venv/Scripts/python.exe scripts/04_train_decima.py --config configs/train/decima_small.yaml --seed 0` | 510.094 s last observed | INTERRUPTED after 51/500 iterations. Two loadable checkpoints. No recorded exit status or fatal traceback.
+  - [06:38:02 run record](results/2026-12-19/k6/interrupted/interruption.json). Both processes were absent at the next check. Preserved this attempt and restarted from the original initialization in a new directory. The checkpoint format lacks optimizer and RNG state.
+
+- 2026-12-20 | K6 train seed 0 | f41f50e | `.venv/Scripts/python.exe scripts/04_train_decima.py --config configs/train/decima_small.yaml --seed 0 --out results/train/decima_small_20261220/seed0` | 6097.125 s | PASS. Trainer seed 0, 500/500 iterations, 20/20 checkpoints loaded and 8 TensorBoard tags with 500 finite values each.
+  - [03:05:51 log](results/2026-12-20/k6/seed0/training.log) · [Verification](results/2026-12-20/k6/seed0/verification.log). Exit 0. Native CPU extensions. Gymnasium observation dtype warning retained.
+
+- 2026-12-20 | K6 train seed 1 | f41f50e | `.venv/Scripts/python.exe scripts/04_train_decima.py --config configs/train/decima_small.yaml --seed 1 --out results/train/decima_small_20261220/seed1` | 6068.297 s | PASS. Trainer seed 100000, 500/500 iterations, 20/20 checkpoints loaded and 8 TensorBoard tags with 500 finite values each.
+  - [04:47:36 log](results/2026-12-20/k6/seed1/training.log) · [Verification](results/2026-12-20/k6/seed1/verification.log). Exit 0. Native CPU extensions. Gymnasium observation dtype warning retained.
+
+- 2026-12-20 | K6 train seed 2 | f41f50e | `.venv/Scripts/python.exe scripts/04_train_decima.py --config configs/train/decima_small.yaml --seed 2 --out results/train/decima_small_20261220/seed2` | 6027.922 s | PASS. Trainer seed 200000, 500/500 iterations, 20/20 checkpoints loaded and 8 TensorBoard tags with 500 finite values each.
+  - [06:28:51 log](results/2026-12-20/k6/seed2/training.log) · [Verification](results/2026-12-20/k6/seed2/verification.log). Exit 0. Native CPU extensions. Gymnasium observation dtype warning retained.
+
+### K6 | 21 December 2026
+
+All times use UTC+07. [Five-seed analysis](results/2026-12-21/k6/training_summary.md) · [Manifest](results/2026-12-21/k6/experiment_manifest.json) · [100 checkpoint records](results/2026-12-21/k6/checkpoint_inventory.csv). Seeds 0–2 are unchanged. No validation or test runs.
+
+- 2026-12-21 | K6 train seed 3 | 106de92 | `.venv/Scripts/python.exe scripts/04_train_decima.py --config configs/train/decima_small.yaml --seed 3 --out results/train/decima_small_20261220/seed3` | 6489.094 s | PASS. Trainer seed 300000, 500/500 iterations, 20/20 checkpoints loaded and 8 TensorBoard tags with 500 finite values each.
+  - [02:13:13 log](results/2026-12-21/k6/seed3/training.log) · [Verification](results/2026-12-21/k6/seed3/verification.log). Exit 0. Native CPU extensions. Gymnasium observation dtype warning retained.
+
+- 2026-12-21 | K6 train seed 4 | 106de92 | `.venv/Scripts/python.exe scripts/04_train_decima.py --config configs/train/decima_small.yaml --seed 4 --out results/train/decima_small_20261220/seed4` | 6667.984 s | PASS. Trainer seed 400000, 500/500 iterations, 20/20 checkpoints loaded and 8 TensorBoard tags with 500 finite values each.
+  - [04:01:30 log](results/2026-12-21/k6/seed4/training.log) · [Verification](results/2026-12-21/k6/seed4/verification.log). Exit 0. Native CPU extensions. Gymnasium observation dtype warning retained.
+
+### K6b | 21 December 2026 · verification of the five existing runs
+
+- 23:06:18 UTC+07 | 1498332 | The desktop app updated during the first recheck, after both file inventories matched and before the first model-load result. The partial log is retained locally at `artifacts/k6b_20261221/check_230618.log`. This affected verification only. Training had finished at 05:52:38.
+- 23:07:02–23:07:49 UTC+07 | 1498332 | `.venv/Scripts/python.exe -B -u docs/results/2026-12-21/k6/k6b_recheck.py` | Exit 0. [PASS for all five seeds](results/2026-12-21/k6/k6b_recheck.log). The original verifiers loaded all 100 checkpoints, checked 40 worker logs and confirmed 20,000 finite training scalar values in 2,500 iterations. Seed 3 had passed verification before seed 4 launched at 04:01:30. No training outputs were overwritten.
+- By 23:08:02 UTC+07 | 1498332 | `.venv/Scripts/python.exe -B docs/results/2026-12-21/k6/curves.py --output artifacts/k6b_20261221/replot` | All five figures and four CSVs matched the archived files by SHA-256. [K6b results and reproduction steps](results/2026-12-21/k6/training_summary.md). The interrupted 19 December run remains separate and untouched.

@@ -1,0 +1,8 @@
+Worker 0
+resetting. seed=0, timelim=9385s
+AssertionError()
+Aborting rollout.
+Worker 1
+resetting. seed=0, timelim=9385s
+AssertionError()
+Aborting rollout.

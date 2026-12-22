@@ -1,0 +1,22 @@
+2026-12-19T06:09:44+07:00
+.venv/Scripts/python.exe artifacts/k5/evidence/verify.py results/train/decima_smoke_tb/seed0 --tb
+Process output:
+results/train/decima_smoke_tb/seed0 resolved configuration and metadata OK
+Progress 2/2. No exception or nonfinite marker in trainer/worker stdout.
+results/train/decima_smoke_tb/seed0/checkpoints/1/model.pt 95823 bytes sha256 011b80f53d28cd871a47a01759327da277695a7ed9c9502d48bcca3a64d5ff04
+make_decima OK, 42 finite tensors, state.json iteration 0
+results/train/decima_smoke_tb/seed0/checkpoints/2/model.pt 95823 bytes sha256 3978b44feecf50955a46d3fe4f4b3ce0e502622c9811d2386e45cea8c5caff5e
+make_decima OK, 42 finite tensors, state.json iteration 1
+42 tensors differ between checkpoints
+TensorBoard event files: 1 size: 922 bytes
+approx kl div [(0, 0.004369531758129597), (1, 0.0012645896058529615)]
+avg job duration [(0, 1019.6795043945312), (1, 960.4652099609375)]
+avg num concurrent jobs [(0, 13.220651626586914), (1, 12.932976722717285)]
+completed jobs count [(0, 20.0), (1, 20.0)]
+entropy [(0, 0.4937584102153778), (1, 0.4874679744243622)]
+episode length [(0, 273.0), (1, 286.0)]
+job arrival count [(0, 20.0), (1, 20.0)]
+policy loss [(0, 0.006429246161133051), (1, 0.002651446033269167)]
+8 scalar tags with two finite values each.
+PASS
+Exit 0 | elapsed 3.630 s

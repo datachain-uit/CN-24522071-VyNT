@@ -1,0 +1,12 @@
+Python install manager was successfully updated to 26.5.
+
+Configuration and runtime tags have been hardened, which may cause some unusual
+(and likely incorrect) settings to fail.
+Please see https://github.com/python/pymanager/releases/tag/26.5 for all changes.
+
+The signature for https://www.python.org/ftp/python/index-windows.json was successfully verified.
+The signature for https://www.python.org/ftp/python/index-windows-recent.json was successfully verified.
+The signature for https://www.python.org/ftp/python/index-windows-legacy.json was successfully verified.
+Installing Python 3.11.9.
+Downloading: ..................................................................✅
+Extracting: ...................................................................✅

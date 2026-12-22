@@ -1,0 +1,7 @@
+2026-12-19T06:06:37+07:00
+.venv/Scripts/python.exe scripts/00_setup_data.py
+Process output:
+Cloning into '<temp>/decima-sim'...
+[data] source: git; directory: <repo>\data\tpch; missing files: 0
+[data] OK: 7 sizes x 22 queries = 154 job templates.
+Exit 0 | elapsed 4.885 s

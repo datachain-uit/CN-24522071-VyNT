@@ -1,0 +1,16 @@
+K6 | 2026-12-19 preflight, 2026-12-20 restart | Asia/Bangkok (UTC+07)
+Windows 11 Pro x64 10.0.26300. Python reports NT 10.0 in the raw metadata.
+12th Gen Intel Core i5-12400F, 6 physical cores and 12 logical processors
+RAM visible 33,363,376 KiB, available at preflight 20,034,424 KiB. Project disk free 427.87 GiB.
+NVIDIA GeForce RTX 4060 Ti, unused. CPU-only PyTorch with CUDA unavailable.
+Python 3.11.9 AMD64 in .venv, UTF-8 mode. No reinstall. pip check passed.
+pip freeze matched K5. All 14 direct pins imported. Native torch-scatter and torch-sparse. No fallback.
+K5 inputs verified with docs/results/2026-12-19/k5/{imports,check_data,verify}.py.
+154 templates, 308 files. Aggregate data hash a6f647db664db69117d4d4f5fa7a93b94a9ee143c615fca4a2d7d58f59e3d5f6.
+K5 pytest_fixed.log recorded 35 passed. All four K5 models reloaded. Both smoke runs had 2 iterations.
+K5 TensorBoard returned 8 scalar tags and 16 finite observations.
+No prior decima_small seed folders or active training processes detected at launch.
+Git origin/main e5bd294 and origin/k6/decima-training c4d5448 are ancestors of the verified K5 base f41f50e.
+Original interrupted attempt launcher PID 11156, manager PID 23296. Restart PIDs in manifest. PowerShell Start-Process with hidden window and repository working directory.
+PYTHONUTF8=1 and PYTHONIOENCODING=utf-8. Launch command .venv/Scripts/python.exe -u artifacts/k6_20261220/run.py
+Manager logs, samples and exit records are retained locally under artifacts/k6_20261220.

@@ -1,0 +1,15 @@
+K5 preflight | 2026-12-19 | Asia/Bangkok (UTC+07)
+Windows 11 Pro 10.0.26300, x64
+12th Gen Intel Core i5-12400F, 6 physical cores, 12 logical processors
+RAM visible 33,363,376 KiB (31.82 GiB), available 22,188,244 KiB (21.16 GiB)
+Disk free before setup: project volume 429.46 GiB, system volume 96.18 GiB
+NVIDIA GeForce RTX 4060 Ti, 16,380 MiB, driver 610.88, CUDA UMD 13.3 (nvidia-smi)
+The driver version does not establish a CUDA toolkit installation.
+Git 2.55.0.windows.4
+Local branch k5/decima-smoke at e5bd294d9abe7660721d20660b8bce26bd037159
+Fetched remote tips: main e5bd294, k4/baselines e9a7fa2, k5/decima-smoke c4d5448
+Python launcher before setup: 3.14 x64 only. Isolated base interpreter 3.11.9 x64.
+PowerShell with PYTHONUTF8=1 and PYTHONIOENCODING=utf-8
+Hardware inventory: Get-CimInstance Win32_Processor, Win32_OperatingSystem and Win32_VideoController (separate queries), Get-PSDrive D,C, nvidia-smi, py -0p.
+Sandbox denied the initial CIM and Windows app alias queries. Host queries succeeded.
+A NumPy probe during installation failed with ModuleNotFoundError before the wheel was installed.

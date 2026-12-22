@@ -1,0 +1,30 @@
+{
+  "time": "2026-12-20T03:05:52",
+  "git_commit": "f41f50e1c993f351fc8e11ab70e5a738a40db803",
+  "argv": [
+    "scripts/04_train_decima.py",
+    "--config",
+    "configs/train/decima_small.yaml",
+    "--seed",
+    "0",
+    "--out",
+    "results/train/decima_small_20261220/seed0"
+  ],
+  "versions": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.0",
+    "scipy": "1.11.2",
+    "pandas": "2.1.1",
+    "gymnasium": "0.29.1",
+    "networkx": "3.1",
+    "torch": "2.0.1+cpu",
+    "torch_geometric": "2.3.1",
+    "torch_scatter": "2.1.1+pt20cpu",
+    "torch_sparse": "0.6.17+pt20cpu"
+  },
+  "config_file": "configs/train/decima_small.yaml",
+  "train_seed_index": 0,
+  "trainer_seed": 0,
+  "pyg_fallback": false
+}

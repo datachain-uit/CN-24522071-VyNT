@@ -1,0 +1,37 @@
+2026-12-19T06:07:48+07:00
+.venv/Scripts/python.exe artifacts/k5/evidence/probe.py
+Process output:
+resetting. seed=0, timelim=9385s
+edge_links dtype int32
+Traceback (most recent call last):
+  File "<repo>\artifacts\k5\evidence\probe.py", line 11, in <module>
+    agent.schedule(obs)
+  File "<repo>\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\third_party\spark-sched-sim\schedulers\decima\scheduler.py", line 80, in schedule
+    h_dict = self.encoder(dag_batch)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\third_party\spark-sched-sim\schedulers\decima\scheduler.py", line 158, in forward
+    h_node = self.node_encoder(dag_batch)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\third_party\spark-sched-sim\schedulers\decima\scheduler.py", line 221, in forward
+    adj = utils.make_adj(edge_index_masked, num_nodes)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\third_party\spark-sched-sim\schedulers\decima\utils.py", line 69, in make_adj
+    return SparseTensor(
+           ^^^^^^^^^^^^^
+  File "<repo>\.venv\Lib\site-packages\torch_sparse\tensor.py", line 26, in __init__
+    self.storage = SparseStorage(
+                   ^^^^^^^^^^^^^^
+  File "<repo>\.venv\Lib\site-packages\torch_sparse\storage.py", line 52, in __init__
+    assert col.dtype == torch.long
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Exit 1 | elapsed 3.758 s

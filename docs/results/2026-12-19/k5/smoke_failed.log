@@ -1,0 +1,26 @@
+2026-12-19T06:07:13+07:00
+.venv/Scripts/python.exe scripts/04_train_decima.py --config configs/train/decima_smoke.yaml --seed 0
+14.86s main.out: Beginning training.
+
+An exception occured in process 0
+Process output:
+[train] starting: <repo>\results\train\decima_smoke\seed0  (log: <repo>\results\train\decima_smoke\seed0\stdout\main.out)
+Traceback (most recent call last):
+  File "<repo>\scripts\04_train_decima.py", line 74, in <module>
+    main()
+  File "<repo>\scripts\04_train_decima.py", line 70, in main
+    make_trainer(cfg).train()
+  File "<repo>\third_party\spark-sched-sim\trainers\trainer.py", line 101, in train
+    self._train_loop()
+  File "<repo>\third_party\spark-sched-sim\trainers\trainer.py", line 172, in _train_loop
+    raise exception
+AssertionError
+Process tree sampled every ~0.5 s. Peak summed working sets 807.8 MiB. Sampled CPU time 10.55 CPU s.
+Final stdout/main.out:
+Beginning training.
+
+An exception occured in process 0
+
+Training complete.
+
+Exit 1 | elapsed 15.282 s

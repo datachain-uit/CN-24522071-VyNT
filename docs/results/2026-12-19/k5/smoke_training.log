@@ -1,0 +1,25 @@
+2026-12-19T06:08:44+07:00
+.venv/Scripts/python.exe scripts/04_train_decima.py --config configs/train/decima_smoke.yaml --seed 0 --out results/train/decima_smoke_k5/seed0
+14.32s main.out: Beginning training.
+17.38s main.out: Iteration 1 complete. Avg. # jobs: 13.221
+17.38s observed results/train/decima_smoke_k5/seed0/checkpoints/1/model.pt
+20.45s main.out: Iteration 2 complete. Avg. # jobs: 12.933
+
+Training complete.
+20.45s observed results/train/decima_smoke_k5/seed0/checkpoints/2/model.pt
+Process output:
+[train] starting: results\train\decima_smoke_k5\seed0  (log: results\train\decima_smoke_k5\seed0\stdout\main.out)
+<repo>\.venv\Lib\site-packages\gymnasium\utils\passive_env_checker.py:127: UserWarning: WARN: The obs returned by the `step()` method should be an int or np.int64, actual type: <class 'numpy.int32'>
+  logger.warn(f"{pre} should be an int or np.int64, actual type: {type(obs)}")
+<repo>\.venv\Lib\site-packages\gymnasium\utils\passive_env_checker.py:127: UserWarning: WARN: The obs returned by the `step()` method should be an int or np.int64, actual type: <class 'numpy.int32'>
+  logger.warn(f"{pre} should be an int or np.int64, actual type: {type(obs)}")
+Process tree sampled every ~0.5 s. Peak summed working sets 858.7 MiB. Sampled CPU time 35.75 CPU s.
+Final stdout/main.out:
+Beginning training.
+
+Iteration 1 complete. Avg. # jobs: 13.221
+Iteration 2 complete. Avg. # jobs: 12.933
+
+Training complete.
+
+Exit 0 | elapsed 20.713 s

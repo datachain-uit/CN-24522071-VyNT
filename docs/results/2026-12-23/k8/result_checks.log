@@ -1,0 +1,2 @@
+PASS | 550 complete episodes, 27500 job records, 2500 paired jobs across eleven policies, 5 frozen model hashes.
+PASS | 50 workload units, 5 metrics, bootstrap intervals, 6 two-sided Wilcoxon comparisons, Holm adjustment, training seed variation.

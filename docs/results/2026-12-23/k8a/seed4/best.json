@@ -1,0 +1,7 @@
+{
+  "iteration": 500,
+  "path": "results\\train\\decima_small_20261220\\seed4\\checkpoints\\500\\model.pt",
+  "val_mean_avg_jct_s": 143.16341094578655,
+  "val_std": 52.58105697931447,
+  "n": 20
+}

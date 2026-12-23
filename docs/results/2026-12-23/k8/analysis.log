@@ -1,0 +1,16 @@
+method  n_episodes   mean    std  ci95_low  ci95_high  median
+              SRPT-CP          50 148.70  46.71    136.36     161.95  142.47
+               Decima          50 150.45  48.92    137.57     164.49  140.52
+               SJF-CP          50 169.78  57.06    154.56     186.01  163.67
+WeightedFair(a=-1.25)          50 184.30  79.30    163.93     206.85  161.75
+                 Fair          50 205.31  90.90    181.68     231.44  180.38
+                 FIFO          50 236.16 132.54    201.85     274.84  193.66
+               Random          50 333.26 192.29    284.05     388.89  279.93
+method              baseline  n_pairs  mean_diff  rel_improvement_pct  rel_ci95_low  rel_ci95_high  win_rate  p_wilcoxon  p_ttest  p_wilcoxon_holm
+Decima               SRPT-CP       50    -1.7482              -0.9682       -1.7538        -0.1687      0.36      0.0262   0.0212           0.0262
+Decima                SJF-CP       50    19.3343              10.8395        9.4033        12.3956      1.00      0.0000   0.0000           0.0000
+Decima WeightedFair(a=-1.25)       50    33.8539              15.1922       12.6763        17.8640      0.98      0.0000   0.0000           0.0000
+Decima                  Fair       50    54.8585              23.4436       21.0802        25.8679      1.00      0.0000   0.0000           0.0000
+Decima                  FIFO       50    85.7138              29.6388       25.9739        33.4148      1.00      0.0000   0.0000           0.0000
+Decima                Random       50   182.8091              49.6784       46.9305        52.4867      1.00      0.0000   0.0000           0.0000
+[analyze] wrote results to results\final\tpch_small_test\analysis
